@@ -1,0 +1,97 @@
+<p class="service-desc">Grid စနစ်သုံး Geometric Logos များမှစ၍ လုပ်ငန်း သို့မဟုတ် လုပ်ငန်းခွဲများအတွက် သီးသန့်ဖြစ်စေမည့် Mascot / Character Illustration Logo များကို စိတ်တိုင်းကျ ပုံဖော်ပေးခြင်း။</p>
+      <div class="service-tools">
+        <span class="tool-chip">Illustrator</span>
+        <span class="tool-chip">Custom Drawing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg-text">CREATIVE</div>
+  <div class="section-label contact-label reveal">Get In Touch</div>
+  <h2 class="contact-heading reveal">
+    LET'S WORK
+    <em>Together</em>
+    ON YOUR BRAND.
+  </h2>
+  <p class="contact-sub reveal">သင့်လုပ်ငန်းအတွက် ထူးခြားပြီး အားကောင်းတဲ့ Visual Identity တစ်ခုကို အတူတူ ပုံဖော်တည်ဆောက်ကြပါစို့။</p>
+  <div class="contact-actions reveal">
+    <a href="mailto:your-email@gmail.com" class="btn-primary">✉ Message Me</a>
+    <a href="#" class="btn-outline">↓ View Full CV</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">J. ZWE PAING SET™</div>
+  <div class="footer-social">
+    <a href="#">Behance</a>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+  </div>
+  <div class="footer-copy">© 2026 — Built with Passion</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mouseX = 0, mouseY = 0, trailX = 0, trailY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateTrail() {
+    trailX += (mouseX - trailX) * 0.12;
+    trailY += (mouseY - trailY) * 0.12;
+    trail.style.left = trailX + 'px';
+    trail.style.top = trailY + 'px';
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  document.querySelectorAll('a, button, .work-card, .logo-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '6px';
+      cursor.style.height = '6px';
+      trail.style.width = '60px';
+      trail.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      trail.style.width = '36px';
+      trail.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.closest('.works-grid, .logo-grid, .services-grid')
+          ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 80
+          : 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
